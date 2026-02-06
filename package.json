@@ -1,0 +1,19 @@
+{
+  "name": "erp",
+  "version": "0.1.0",
+  "description": "Van Phu Binh ERP system for managing the business operations",
+  "license": "GPL-3.0-only",
+  "author": "An Tran",
+  "scripts": {
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "web:dev": "pnpm --filter web dev"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.28.0",
+    "oxlint": "^1.43.0"
+  },
+  "packageManager": "pnpm@10.28.0"
+}
