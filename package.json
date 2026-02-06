@@ -9,7 +9,7 @@
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "web:dev": "pnpm --filter web dev"
+    "web:dev": "pnpm --filter ./apps/web dev"
   },
   "devDependencies": {
     "oxfmt": "^0.28.0",
