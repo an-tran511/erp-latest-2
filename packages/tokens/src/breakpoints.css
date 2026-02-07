@@ -1,0 +1,30 @@
+:root {
+  /* =========================================================================
+   * Breakpoint Values (em-based for accessibility)
+   * 
+   * mobile:  < 48em  (< 768px)  - phones
+   * tablet:  48em    (768px)    - tablets, small laptops
+   * desktop: 75em    (1200px)   - desktops, large screens
+   * ========================================================================= */
+  --breakpoint-tablet: 48em;
+  --breakpoint-desktop: 75em;
+}
+
+/* =========================================================================
+ * Custom Media Queries
+ * 
+ * Requires: Lightning CSS with drafts.customMedia enabled
+ * 
+ * Usage:
+ *   @media (--mobile)  { }   - mobile only
+ *   @media (--tablet)  { }   - tablet and up
+ *   @media (--desktop) { }   - desktop and up
+ * ========================================================================= */
+
+/* Mobile-first (min-width) */
+@custom-media --tablet (min-width: 48em);
+@custom-media --desktop (min-width: 75em);
+
+/* Target specific devices */
+@custom-media --mobile (max-width: 47.9375em);
+@custom-media --tablet-only (min-width: 48em) and (max-width: 74.9375em);

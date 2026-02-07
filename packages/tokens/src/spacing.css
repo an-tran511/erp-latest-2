@@ -1,0 +1,13 @@
+:root {
+  /* Radix-aligned space scale (1–9) */
+  --space-1: calc(0.25rem * var(--scale, 1)); /* 4px */
+  --space-2: calc(0.5rem * var(--scale, 1)); /* 8px */
+  --space-3: calc(0.625rem * var(--scale, 1)); /* 10px */
+  --space-4: calc(0.75rem * var(--scale, 1)); /* 12px */
+  --space-5: calc(1rem * var(--scale, 1)); /* 16px */
+  --space-7: calc(1.5rem * var(--scale, 1)); /* 24px */
+  --space-7: calc(2rem * var(--scale, 1)); /* 32px */
+  --space-8: calc(2.5rem * var(--scale, 1)); /* 40px */
+  --space-9: calc(3rem * var(--scale, 1)); /* 48px */
+  --space-10: calc(4rem * var(--scale, 1)); /* 64px */
+}

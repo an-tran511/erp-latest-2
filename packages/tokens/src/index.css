@@ -1,0 +1,17 @@
+:root {
+  --scaling: 1;
+}
+
+/* *** Colors *** */
+@import "./colors/slate.css";
+@import "./colors/indigo.css";
+@import "./colors/gray.css";
+
+/* *** Spacing *** */
+@import "./spacing.css";
+
+/* *** Radius *** */
+@import "./radius.css";
+
+/* *** Typography *** */
+@import "./typography.css";

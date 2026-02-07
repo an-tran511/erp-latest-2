@@ -11,12 +11,14 @@
     "serve": "vite preview"
   },
   "dependencies": {
+    "@erp/tokens": "workspace:*",
     "@tanstack/solid-router": "^1.158.1",
     "@tanstack/solid-router-devtools": "^1.158.1",
     "solid-js": "^1.9.5"
   },
   "devDependencies": {
     "@tanstack/router-plugin": "^1.158.1",
+    "lightningcss": "^1.29.1",
     "solid-devtools": "^0.34.3",
     "typescript": "^5.7.2",
     "vite": "npm:rolldown-vite@latest",

@@ -1,0 +1,20 @@
+{
+  "name": "@erp/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/index.css",
+    "./*": "./dist/*"
+  },
+  "scripts": {
+    "build": "cp -R src dist",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@radix-ui/colors": "^3.0.0"
+  }
+}

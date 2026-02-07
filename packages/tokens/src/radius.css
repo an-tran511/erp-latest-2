@@ -1,0 +1,11 @@
+:root {
+  /* Border radius scale */
+  --radius-xs: calc(0.125rem * var(--scale, 1)); /* 2px */
+  --radius-sm: calc(0.25rem * var(--scale, 1)); /* 4px */
+  --radius-md: calc(0.5rem * var(--scale, 1)); /* 8px */
+  --radius-lg: calc(1rem * var(--scale, 1)); /* 16px */
+  --radius-xl: calc(2rem * var(--scale, 1)); /* 32px */
+
+  /* Default radius */
+  --radius-default: var(--radius-sm);
+}

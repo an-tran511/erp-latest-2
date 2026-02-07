@@ -3,6 +3,8 @@ import { render } from "solid-js/web";
 import "solid-devtools";
 import { RouterProvider, createRouter } from "@tanstack/solid-router";
 
+import "./global.css";
+
 import { routeTree } from "./routeTree.gen";
 
 // Create a new router instance

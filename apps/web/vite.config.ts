@@ -12,10 +12,19 @@ export default defineConfig({
     }),
     solidPlugin(),
   ],
+  css: {
+    transformer: "lightningcss",
+    lightningcss: {
+      drafts: {
+        customMedia: true,
+      },
+    },
+  },
   server: {
     port: 3000,
   },
   build: {
     target: "esnext",
+    cssMinify: "lightningcss",
   },
 });

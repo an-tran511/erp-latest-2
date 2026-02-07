@@ -1,0 +1,17 @@
+@import "@radix-ui/colors/indigo.css";
+@import "@radix-ui/colors/indigo-alpha.css";
+
+:root {
+  --indigo-contrast: white;
+}
+
+:root {
+  --indigo-surface: #f5f8ffcc;
+  --indigo-indicator: var(--indigo-9);
+  --indigo-track: var(--indigo-9);
+  @supports (color: color(display-p3 1 1 1)) {
+    @media (color-gamut: p3) {
+      --indigo-surface: color(display-p3 0.9647 0.9725 0.9961 / 0.8);
+    }
+  }
+}
