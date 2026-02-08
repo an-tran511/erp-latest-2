@@ -1,0 +1,49 @@
+/* module-switcher.module.css */
+
+/* Composition */
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Block */
+.switcher {
+  margin-inline-start: -0.5rem;
+  padding-inline: 0.35rem;
+  padding-block: 0.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-default, 4px);
+  cursor: pointer;
+
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    color 150ms;
+}
+
+/* States / Exceptions */
+.switcher:hover {
+  background-color: var(--slate-2, #f1f5f9);
+  border-color: var(--slate-6, #e2e8f0);
+}
+
+/* Elements (low specificity) */
+.switcher :where(.label) {
+  color: var(--slate-12);
+  font-weight: var(--font-weight-bold, 700);
+  font-size: var(--font-size-1, 12px);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.switcher :where(.chevron) {
+  font-family: "Material Symbols Outlined", system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--slate-11);
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}

@@ -1,0 +1,235 @@
+/* Depends on @erp/tokens (colors, spacing, radius, typography) */
+@layer components {
+  /* =========================================================================
+   * Block: .button
+   * ========================================================================= */
+  :where(.button) {
+    /* --- Size tokens (space scale from @erp/tokens) ----------------------- */
+    --button-height-xs: calc(6 * var(--space-1));
+    --button-height-sm: calc(7 * var(--space-1));
+    --button-height-md: calc(8 * var(--space-1));
+    --button-height-lg: calc(9 * var(--space-1));
+    --button-height-xl: calc(10 * var(--space-1));
+
+    --button-padding-x-xs: var(--space-2);
+    --button-padding-x-sm: var(--space-2);
+    --button-padding-x-md: var(--space-3);
+    --button-padding-x-lg: var(--space-3);
+    --button-padding-x-xl: var(--space-4);
+
+    --button-height: var(--button-height-md);
+    --button-padding-x: var(--button-padding-x-md);
+    --button-fz: var(--font-size-3);
+
+    /* --- Visual tokens (@erp/tokens radius + color) ----------------------- */
+    --button-radius: var(--radius-default);
+
+    --button-bg: var(--indigo-9);
+    --button-bg-hover: var(--indigo-10);
+    --button-border: transparent;
+    --button-border-hover: var(--button-border);
+    --button-focus-color: var(--slate-8); /* overridden by Button.vars.ts from color prop */
+    --button-focus-outline: 1px solid var(--button-focus-color);
+
+    --button-color: var(--indigo-contrast);
+    --button-color-hover: var(--indigo-contrast);
+
+    /* --- Reset (for button/anchor polymorphism) -------------------------- */
+    appearance: none;
+    padding: 0;
+    text-decoration: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+
+    /* --- Layout (@erp/tokens typography) --------------------------------- */
+    font-family: var(--default-font-family);
+    font-size: var(--button-fz);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+    user-select: none;
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center;
+
+    inline-size: auto;
+    block-size: var(--button-height);
+    padding-inline: var(--button-padding-x);
+
+    border-radius: var(--button-radius);
+    border: 1px solid var(--button-border);
+    background: var(--button-bg);
+    color: var(--button-color);
+    cursor: pointer;
+    overflow: hidden;
+
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      transform 120ms ease;
+  }
+
+  /* --------------------------------------------------------------------- */
+  :where(.button)::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-100%);
+    filter: blur(12px);
+    transition:
+      transform 150ms ease,
+      opacity 100ms ease;
+  }
+
+  /* =========================================================================
+   * Layout modifiers
+   * ========================================================================= */
+  .button[data-block] {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .button[data-with-left-section] {
+    padding-inline-start: calc(var(--button-padding-x) * 0.75);
+  }
+
+  .button[data-with-right-section] {
+    padding-inline-end: calc(var(--button-padding-x) * 0.75);
+  }
+
+  /* =========================================================================
+   * Interaction states
+   * ========================================================================= */
+  .button:hover:not(:where(:disabled, [data-disabled], [data-loading])) {
+    background: var(--button-bg-hover);
+    color: var(--button-color-hover);
+    border-color: var(--button-border-hover);
+  }
+
+  .button:where(:active, [data-pressed]):not(:where(:disabled, [data-disabled], [data-loading])) {
+    transform: scale(0.97);
+  }
+
+  .button:focus-visible {
+    outline: 1px solid var(--button-focus-color);
+    outline-offset: 0.5px;
+  }
+
+  /* =========================================================================
+   * Disabled + loading (shared)
+   * ========================================================================= */
+  .button:where(:disabled, [data-disabled], [data-loading]) {
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* =========================================================================
+   * Variant-driven disabled styling (token switch)
+   * ========================================================================= */
+  .button:where(:disabled, [data-disabled]):not([data-loading]) {
+    --_disabled-fg: var(--slate-11);
+    --_disabled-bg: transparent;
+    --_disabled-border: transparent;
+
+    color: var(--_disabled-fg);
+    background: var(--_disabled-bg);
+    border-color: var(--_disabled-border);
+  }
+
+  .button[data-variant="filled"],
+  .button[data-variant="light"] {
+    --_disabled-bg: var(--slate-3);
+  }
+
+  .button[data-variant="outline"] {
+    --_disabled-bg: var(--slate-1);
+    --_disabled-border: var(--slate-6);
+  }
+
+  /* =========================================================================
+   * Loading state
+   * ========================================================================= */
+  .button[data-loading]::before {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .button[data-loading] .button__inner {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+
+  .button[data-loading] .button__label {
+    opacity: 0.2;
+  }
+
+  .button[data-loading] .button__loader {
+    opacity: 1;
+    transform: translate(-50%, calc(-50% + 1px));
+  }
+
+  /* =========================================================================
+   * Elements
+   * ========================================================================= */
+  .button__inner {
+    display: flex;
+    align-items: center;
+    justify-content: var(--button-justify, center);
+    block-size: 100%;
+    transition:
+      opacity 150ms ease,
+      transform 150ms ease;
+  }
+
+  .button__label {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    block-size: 100%;
+  }
+
+  .button__section {
+    display: flex;
+    align-items: center;
+  }
+
+  .button__section[data-position="left"] {
+    margin-inline-end: var(--space-2);
+  }
+
+  .button__section[data-position="right"] {
+    margin-inline-start: var(--space-2);
+  }
+
+  /* =========================================================================
+   * Loader
+   * ========================================================================= */
+  .button__loader {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    pointer-events: none;
+    color: currentColor;
+    transition:
+      opacity 150ms ease,
+      transform 150ms ease;
+  }
+
+  .button__loader-icon {
+    inline-size: 100%;
+    block-size: 100%;
+    animation: button-spin 1s linear infinite;
+  }
+
+  @keyframes button-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

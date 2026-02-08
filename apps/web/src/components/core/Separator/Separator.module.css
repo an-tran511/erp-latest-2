@@ -1,0 +1,106 @@
+@layer components {
+  /* =========================================================================
+   * Block: .root (Separator)
+   * ========================================================================= */
+  :where(.root) {
+    /* --- Size tokens (default: xs = 1px) ----------------------------------- */
+    --separator-thickness: 1px;
+    --separator-color: var(--slate-6);
+    --separator-style: solid;
+  }
+
+  /* =========================================================================
+   * Size = line thickness (1px .. 4px)
+   * ========================================================================= */
+  .root[data-size="1"] {
+    --separator-thickness: 1px;
+  }
+
+  .root[data-size="2"] {
+    --separator-thickness: 2px;
+  }
+
+  .root[data-size="3"] {
+    --separator-thickness: 3px;
+  }
+
+  .root[data-size="4"] {
+    --separator-thickness: 4px;
+  }
+
+  /* =========================================================================
+   * Orientation: horizontal (full width)
+   * ========================================================================= */
+  .root[data-orientation="horizontal"] {
+    width: 100%;
+    border-top: var(--separator-thickness) var(--separator-style) var(--separator-color);
+  }
+
+  /* =========================================================================
+   * Orientation: vertical (full height via stretch)
+   * ========================================================================= */
+  .root[data-orientation="vertical"] {
+    align-self: stretch;
+    border-inline-start: var(--separator-thickness) var(--separator-style) var(--separator-color);
+  }
+
+  /* =========================================================================
+   * Variant modifiers
+   * ========================================================================= */
+  .root[data-variant="solid"] {
+    --separator-style: solid;
+  }
+
+  .root[data-variant="dashed"] {
+    --separator-style: dashed;
+  }
+
+  .root[data-variant="dotted"] {
+    --separator-style: dotted;
+  }
+
+  /* =========================================================================
+   * With label (removes border, label handles lines)
+   * ========================================================================= */
+  .root[data-with-label] {
+    border: 0;
+  }
+
+  /* =========================================================================
+   * Label element
+   * ========================================================================= */
+  .label {
+    display: flex;
+    align-items: center;
+    font-size: var(--font-size-xs);
+    color: var(--slate-11);
+    white-space: nowrap;
+  }
+
+  /* Label lines (before and after) */
+  .label::before,
+  .label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    border-top: var(--separator-thickness) var(--separator-style) var(--separator-color);
+  }
+
+  .label::before {
+    margin-inline-end: var(--space-2);
+  }
+
+  .label::after {
+    margin-inline-start: var(--space-2);
+  }
+
+  /* Label position: left (hide before line) */
+  .label[data-position="left"]::before {
+    display: none;
+  }
+
+  /* Label position: right (hide after line) */
+  .label[data-position="right"]::after {
+    display: none;
+  }
+}

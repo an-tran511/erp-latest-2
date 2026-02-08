@@ -1,0 +1,27 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 0.5rem;
+  padding-inline: 1rem;
+  background-color: white;
+  border-block-end: 1px solid var(--slate-6);
+
+  & .left,
+  & .right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  & .topnav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+}
+
+.divider {
+  block-size: 1.3rem;
+  align-self: center;
+}

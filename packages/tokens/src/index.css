@@ -1,11 +1,6 @@
-:root {
-  --scaling: 1;
-}
-
 /* *** Colors *** */
 @import "./colors/slate.css";
 @import "./colors/indigo.css";
-@import "./colors/gray.css";
 
 /* *** Spacing *** */
 @import "./spacing.css";
@@ -15,3 +10,7 @@
 
 /* *** Typography *** */
 @import "./typography.css";
+
+:root {
+  --scaling: 1;
+}

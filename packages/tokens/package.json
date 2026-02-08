@@ -2,19 +2,27 @@
   "name": "@erp/tokens",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
   "files": [
     "dist"
   ],
+  "type": "module",
   "exports": {
     ".": "./dist/index.css",
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.mjs",
+      "default": "./dist/types.mjs"
+    },
     "./*": "./dist/*"
   },
   "scripts": {
-    "build": "cp -R src dist",
+    "build": "tsdown && cp src/index.css src/breakpoints.css src/radius.css src/spacing.css src/typography.css dist/ && cp -R src/colors dist/",
     "clean": "rm -rf dist"
   },
   "dependencies": {
     "@radix-ui/colors": "^3.0.0"
+  },
+  "devDependencies": {
+    "tsdown": "^0.20.0"
   }
 }

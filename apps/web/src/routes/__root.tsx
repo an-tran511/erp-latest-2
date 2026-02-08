@@ -1,4 +1,5 @@
 import { Outlet, createRootRoute } from "@tanstack/solid-router";
+import { AppShell } from "@/layouts/AppShell";
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -6,9 +7,8 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   return (
-    <>
-      <div>Hello "__root"!</div>
+    <AppShell>
       <Outlet />
-    </>
+    </AppShell>
   );
 }

@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@erp/tokens": "workspace:*",
+    "@solid-primitives/jsx-tokenizer": "^1.1.2",
     "@tanstack/solid-router": "^1.158.1",
     "@tanstack/solid-router-devtools": "^1.158.1",
     "solid-js": "^1.9.5"
@@ -22,6 +23,9 @@
     "solid-devtools": "^0.34.3",
     "typescript": "^5.7.2",
     "vite": "npm:rolldown-vite@latest",
-    "vite-plugin-solid": "^2.11.10"
+    "vite-plugin-solid": "^2.11.10",
+    "vite-plugin-solid-svg": "^0.8.1",
+    "vite-solid-svg": "^0.0.4",
+    "vite-tsconfig-paths": "^6.1.0"
   }
 }
