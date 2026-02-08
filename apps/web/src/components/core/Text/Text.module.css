@@ -1,0 +1,164 @@
+/* Depends on @erp/tokens typography.css */
+@layer components {
+  /* =========================================================================
+   * Block: .text
+   * ========================================================================= */
+  :where(.text) {
+    /* --- Size tokens (default: 3 = 16px, body-friendly) ------------------ */
+    --text-fz: var(--font-size-3);
+    --text-lh: var(--line-height-3);
+    --text-ls: var(--letter-spacing-3);
+
+    margin: 0;
+    padding: 0;
+    font-family: var(--default-font-family);
+    font-size: var(--text-fz);
+    line-height: var(--text-lh);
+    letter-spacing: var(--text-ls);
+    font-weight: var(--text-weight, var(--font-weight-regular));
+    color: var(--text-color, inherit);
+    text-align: var(--text-align, inherit);
+  }
+
+  /* =========================================================================
+   * Size modifiers (1–9, matches typography.css scale)
+   * ========================================================================= */
+  .text[data-size="1"] {
+    --text-fz: var(--font-size-1);
+    --text-lh: var(--line-height-1);
+    --text-ls: var(--letter-spacing-1);
+  }
+
+  .text[data-size="2"] {
+    --text-fz: var(--font-size-2);
+    --text-lh: var(--line-height-2);
+    --text-ls: var(--letter-spacing-2);
+  }
+
+  .text[data-size="3"] {
+    --text-fz: var(--font-size-3);
+    --text-lh: var(--line-height-3);
+    --text-ls: var(--letter-spacing-3);
+  }
+
+  .text[data-size="4"] {
+    --text-fz: var(--font-size-4);
+    --text-lh: var(--line-height-4);
+    --text-ls: var(--letter-spacing-4);
+  }
+
+  .text[data-size="5"] {
+    --text-fz: var(--font-size-5);
+    --text-lh: var(--line-height-5);
+    --text-ls: var(--letter-spacing-5);
+  }
+
+  .text[data-size="6"] {
+    --text-fz: var(--font-size-6);
+    --text-lh: var(--line-height-6);
+    --text-ls: var(--letter-spacing-6);
+  }
+
+  .text[data-size="7"] {
+    --text-fz: var(--font-size-7);
+    --text-lh: var(--line-height-7);
+    --text-ls: var(--letter-spacing-7);
+  }
+
+  .text[data-size="8"] {
+    --text-fz: var(--font-size-8);
+    --text-lh: var(--line-height-8);
+    --text-ls: var(--letter-spacing-8);
+  }
+
+  .text[data-size="9"] {
+    --text-fz: var(--font-size-9);
+    --text-lh: var(--line-height-9);
+    --text-ls: var(--letter-spacing-9);
+  }
+
+  /* =========================================================================
+   * Weight modifiers
+   * ========================================================================= */
+  .text[data-weight="light"] {
+    --text-weight: var(--font-weight-light);
+  }
+
+  .text[data-weight="regular"] {
+    --text-weight: var(--font-weight-regular);
+  }
+
+  .text[data-weight="medium"] {
+    --text-weight: var(--font-weight-medium);
+  }
+
+  .text[data-weight="bold"] {
+    --text-weight: var(--font-weight-bold);
+  }
+
+  /* =========================================================================
+   * Alignment modifiers
+   * ========================================================================= */
+  .text[data-align="left"] {
+    --text-align: left;
+  }
+
+  .text[data-align="center"] {
+    --text-align: center;
+  }
+
+  .text[data-align="right"] {
+    --text-align: right;
+  }
+
+  /* =========================================================================
+   * Truncate
+   * ========================================================================= */
+  .text[data-truncate] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* =========================================================================
+   * Wrap modifiers
+   * ========================================================================= */
+  .text[data-wrap="nowrap"] {
+    white-space: nowrap;
+  }
+
+  .text[data-wrap="wrap"] {
+    white-space: normal;
+  }
+
+  .text[data-wrap="pretty"] {
+    text-wrap: pretty;
+  }
+
+  .text[data-wrap="balance"] {
+    text-wrap: balance;
+  }
+
+  /* =========================================================================
+   * Leading trim (uses --default-leading-trim-* from typography)
+   * ========================================================================= */
+  .text[data-trim="start"] {
+    margin-block-start: calc(-1 * var(--default-leading-trim-start, 0.42em));
+  }
+
+  .text[data-trim="end"] {
+    margin-block-end: calc(-1 * var(--default-leading-trim-end, 0.36em));
+  }
+
+  .text[data-trim="both"] {
+    margin-block-start: calc(-1 * var(--default-leading-trim-start, 0.42em));
+    margin-block-end: calc(-1 * var(--default-leading-trim-end, 0.36em));
+  }
+
+  /* =========================================================================
+   * High contrast
+   * ========================================================================= */
+  .text[data-high-contrast] {
+    --text-color: var(--text-color-high-contrast, var(--text-color));
+  }
+}

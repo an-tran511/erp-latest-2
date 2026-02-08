@@ -72,6 +72,20 @@
   --line-height-9: 60px;
 
   /* =========================================================================
+   * Heading line heights (tighter than text for shorter headings)
+   * Same size scale as text (1–9) but reduced line-height
+   * ========================================================================= */
+  --heading-line-height-1: 14px;
+  --heading-line-height-2: 18px;
+  --heading-line-height-3: 20px;
+  --heading-line-height-4: 22px;
+  --heading-line-height-5: 24px;
+  --heading-line-height-6: 28px;
+  --heading-line-height-7: 32px;
+  --heading-line-height-8: 38px;
+  --heading-line-height-9: 60px;
+
+  /* =========================================================================
    * Heading Advanced Settings
    * ========================================================================= */
   --heading-font-size-adjust: 1;
