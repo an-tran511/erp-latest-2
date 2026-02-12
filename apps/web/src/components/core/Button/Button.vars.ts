@@ -27,10 +27,10 @@ const SIZES: ButtonSize[] = ["xs", "sm", "md", "lg", "xl"];
 /** Maps button size to @erp/tokens typography scale (--font-size-1 … --font-size-5) */
 const SIZE_TO_FONT_STEP: Record<ButtonSize, string> = {
   xs: "1",
-  sm: "2",
-  md: "3",
-  lg: "4",
-  xl: "5",
+  sm: "1",
+  md: "2",
+  lg: "2",
+  xl: "3",
 };
 
 /** References CSS tokens defined in Button.module.css (heights/padding) and @erp/tokens (font-size) */

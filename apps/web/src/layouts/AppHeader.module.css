@@ -5,7 +5,7 @@
   padding-block: 0.5rem;
   padding-inline: 1rem;
   background-color: white;
-  border-block-end: 1px solid var(--slate-6);
+  /* border-block-end: 1px solid var(--slate-6); */
 
   & .left,
   & .right {

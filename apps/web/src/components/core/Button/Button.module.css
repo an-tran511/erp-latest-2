@@ -5,11 +5,11 @@
    * ========================================================================= */
   :where(.button) {
     /* --- Size tokens (space scale from @erp/tokens) ----------------------- */
-    --button-height-xs: calc(6 * var(--space-1));
-    --button-height-sm: calc(7 * var(--space-1));
-    --button-height-md: calc(8 * var(--space-1));
-    --button-height-lg: calc(9 * var(--space-1));
-    --button-height-xl: calc(10 * var(--space-1));
+    --button-height-xs: calc(5.5 * var(--space-1));
+    --button-height-sm: calc(6.5 * var(--space-1));
+    --button-height-md: calc(7.5 * var(--space-1));
+    --button-height-lg: calc(8.5 * var(--space-1));
+    --button-height-xl: calc(9.5 * var(--space-1));
 
     --button-padding-x-xs: var(--space-2);
     --button-padding-x-sm: var(--space-2);
@@ -19,7 +19,7 @@
 
     --button-height: var(--button-height-md);
     --button-padding-x: var(--button-padding-x-md);
-    --button-fz: var(--font-size-3);
+    --button-fz: var(--font-size-2);
 
     /* --- Visual tokens (@erp/tokens radius + color) ----------------------- */
     --button-radius: var(--radius-default);

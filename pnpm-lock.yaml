@@ -29,6 +29,9 @@ importers:
       '@tanstack/solid-router-devtools':
         specifier: ^1.158.1
         version: 1.158.1(@tanstack/router-core@1.158.1)(@tanstack/solid-router@1.158.1(solid-js@1.9.11))(csstype@3.2.3)(solid-js@1.9.11)
+      solid-icons:
+        specifier: ^1.2.0
+        version: 1.2.0(solid-js@1.9.11)
       solid-js:
         specifier: ^1.9.5
         version: 1.9.11
@@ -1342,6 +1345,11 @@ packages:
       vite:
         optional: true
 
+  solid-icons@1.2.0:
+    resolution: {integrity: sha512-yjQxWQMi9l19P5Af9vjsvalTMDFPDL4XD6etrUdNxNVhFp1bMYF0SFwUa5VYDfJ7u0SF3Qkz/F7BZxqcLUwklw==}
+    peerDependencies:
+      solid-js: '*'
+
   solid-js@1.9.11:
     resolution: {integrity: sha512-WEJtcc5mkh/BnHA6Yrg4whlF8g6QwpmXXRg4P2ztPmcKeHHlH4+djYecBLhSpecZY2RRECXYUwIc/C2r3yzQ4Q==}
 
@@ -2637,6 +2645,10 @@ snapshots:
       vite: rolldown-vite@7.3.1(esbuild@0.27.3)(tsx@4.21.0)
     transitivePeerDependencies:
       - supports-color
+
+  solid-icons@1.2.0(solid-js@1.9.11):
+    dependencies:
+      solid-js: 1.9.11
 
   solid-js@1.9.11:
     dependencies:

@@ -8,70 +8,99 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from "./routes/__root";
-import { Route as IndexRouteImport } from "./routes/index";
-import { Route as DirectoryHeaderRouteImport } from "./routes/directory/_header";
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as DirectoryHeaderRouteImport } from './routes/directory/_header'
+import { Route as DirectoryHeaderCompaniesIndexRouteImport } from './routes/directory/_header.companies/index'
 
 const IndexRoute = IndexRouteImport.update({
-  id: "/",
-  path: "/",
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const DirectoryHeaderRoute = DirectoryHeaderRouteImport.update({
-  id: "/directory/_header",
-  path: "/directory",
+  id: '/directory/_header',
+  path: '/directory',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
+const DirectoryHeaderCompaniesIndexRoute =
+  DirectoryHeaderCompaniesIndexRouteImport.update({
+    id: '/companies/',
+    path: '/companies/',
+    getParentRoute: () => DirectoryHeaderRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  "/": typeof IndexRoute;
-  "/directory": typeof DirectoryHeaderRoute;
+  '/': typeof IndexRoute
+  '/directory': typeof DirectoryHeaderRouteWithChildren
+  '/directory/companies/': typeof DirectoryHeaderCompaniesIndexRoute
 }
 export interface FileRoutesByTo {
-  "/": typeof IndexRoute;
-  "/directory": typeof DirectoryHeaderRoute;
+  '/': typeof IndexRoute
+  '/directory': typeof DirectoryHeaderRouteWithChildren
+  '/directory/companies': typeof DirectoryHeaderCompaniesIndexRoute
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport;
-  "/": typeof IndexRoute;
-  "/directory/_header": typeof DirectoryHeaderRoute;
+  __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
+  '/directory/_header': typeof DirectoryHeaderRouteWithChildren
+  '/directory/_header/companies/': typeof DirectoryHeaderCompaniesIndexRoute
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: "/" | "/directory";
-  fileRoutesByTo: FileRoutesByTo;
-  to: "/" | "/directory";
-  id: "__root__" | "/" | "/directory/_header";
-  fileRoutesById: FileRoutesById;
+  fileRoutesByFullPath: FileRoutesByFullPath
+  fullPaths: '/' | '/directory' | '/directory/companies/'
+  fileRoutesByTo: FileRoutesByTo
+  to: '/' | '/directory' | '/directory/companies'
+  id: '__root__' | '/' | '/directory/_header' | '/directory/_header/companies/'
+  fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute;
-  DirectoryHeaderRoute: typeof DirectoryHeaderRoute;
+  IndexRoute: typeof IndexRoute
+  DirectoryHeaderRoute: typeof DirectoryHeaderRouteWithChildren
 }
 
-declare module "@tanstack/solid-router" {
+declare module '@tanstack/solid-router' {
   interface FileRoutesByPath {
-    "/": {
-      id: "/";
-      path: "/";
-      fullPath: "/";
-      preLoaderRoute: typeof IndexRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/directory/_header": {
-      id: "/directory/_header";
-      path: "/directory";
-      fullPath: "/directory";
-      preLoaderRoute: typeof DirectoryHeaderRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/directory/_header': {
+      id: '/directory/_header'
+      path: '/directory'
+      fullPath: '/directory'
+      preLoaderRoute: typeof DirectoryHeaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/directory/_header/companies/': {
+      id: '/directory/_header/companies/'
+      path: '/companies'
+      fullPath: '/directory/companies/'
+      preLoaderRoute: typeof DirectoryHeaderCompaniesIndexRouteImport
+      parentRoute: typeof DirectoryHeaderRoute
+    }
   }
 }
 
+interface DirectoryHeaderRouteChildren {
+  DirectoryHeaderCompaniesIndexRoute: typeof DirectoryHeaderCompaniesIndexRoute
+}
+
+const DirectoryHeaderRouteChildren: DirectoryHeaderRouteChildren = {
+  DirectoryHeaderCompaniesIndexRoute: DirectoryHeaderCompaniesIndexRoute,
+}
+
+const DirectoryHeaderRouteWithChildren = DirectoryHeaderRoute._addFileChildren(
+  DirectoryHeaderRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DirectoryHeaderRoute: DirectoryHeaderRoute,
-};
+  DirectoryHeaderRoute: DirectoryHeaderRouteWithChildren,
+}
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>();
+  ._addFileTypes<FileRouteTypes>()
